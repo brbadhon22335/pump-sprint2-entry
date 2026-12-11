@@ -14,7 +14,7 @@ lands and the coin mean-reverts. The pocket that held up on the dev window
 was late-stage strength — coins that already hold a large real SOL reserve,
 close to bonding-curve completion, and are still climbing.
 
-- **Main entries** (the real money): real reserve at least 48 SOL, price up
+- **Main entries** (the real money): real reserve at least 52 SOL, price up
   at least 30% over the last ~5 minutes, real reserve up at least 8 SOL in
   that window, majority buy trades. Position built in capped slices (the
   harness allows 1% of real reserve per batch) up to 1.1 SOL, scale-ins

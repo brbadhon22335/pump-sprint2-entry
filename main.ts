@@ -20,7 +20,7 @@ import { runBot, type OrderInput } from './vendor/makefun-bot.ts';
 const SOL = 1_000_000_000n;
 const WINDOW_SLOTS = 750; // ~5 minutes of momentum lookback
 // Main (late-stage) entries.
-const MAIN_MIN_REAL_SOL = 48;
+const MAIN_MIN_REAL_SOL = 52;
 const MAIN_MIN_MOMENTUM = 0.3;
 const MAIN_MIN_RESERVE_GROWTH = 8; // SOL of real reserve gained in the window
 const MAIN_TARGET_SOL = 1.1;
