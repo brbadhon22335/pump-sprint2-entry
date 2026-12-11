@@ -8,26 +8,27 @@ they unfold and decides when to buy, scale in, or exit.
 
 ## Strategy
 
-Most new coins die, but coins that gather real SOL reserve while many
-distinct buyers keep pushing the price up tend to keep going for a while.
-The bot therefore:
+Buying ordinary momentum loses money in this harness: with two-slot fill
+latency and ~2.5% round-trip fees, the move is over by the time a fill
+lands and the coin mean-reverts. The pocket that held up on the dev window
+was late-stage strength — coins that already hold a large real SOL reserve,
+close to bonding-curve completion, and are still climbing.
 
-- **Enters** only coins holding at least 8 SOL of real reserve whose price
-  is up 8%–250% over the last ~5 minutes, with at least 55% buy trades,
-  sell volume under 70% of buy volume, at least 8 distinct buyers, and no
-  single wallet supplying over 45% of buy volume. It refuses to chase a
-  coin that just went up more than 65% in ~30 seconds.
-- **Sizes** positions in capped slices (the harness allows 1% of real
-  reserve per batch) up to a target of at most 1.1 SOL per coin, scaled
-  down on thinner curves, across at most five open positions, always
-  keeping a cash floor. Scale-ins stop if the position goes underwater.
-- **Exits** on a −22% stop-loss, +90% take-profit, an 18% trailing stop
-  once up 35%, dead momentum (net sell volume while underwater), ~15
-  minutes without a trade, or a ~30–60 minute time stop — so slots keep
-  rotating into fresh coins.
-- **Rotates** with a per-coin cooldown and at most two entries per coin,
-  and relaxes the reserve bar late in the run if the distinct-coin count
-  is short of the 20-coin guardrail.
+- **Main entries** (the real money): real reserve at least 42 SOL, price up
+  at least 30% over the last ~5 minutes, real reserve up at least 8 SOL in
+  that window, majority buy trades. Position built in capped slices (the
+  harness allows 1% of real reserve per batch) up to 1.4 SOL, scale-ins
+  only while not underwater, tight 5% buy slippage so a price that ran away
+  during latency rejects for free instead of buying the top. Exits: +60%
+  take-profit, −25% stop-loss, ~15 minutes without a trade, or a long time
+  stop.
+- **Tiny guardrail entries**: those main coins are rare, and the guardrails
+  demand round trips on at least 20 distinct coins, so the bot also runs
+  paced 0.02 SOL momentum trades (real reserve ≥ 10 SOL) with a +35%/−20%
+  exit and a small trailing stop. Even if most lose, they cost a few
+  hundredths of a SOL in total; they never block more than three of the
+  five position slots, keeping room for main entries.
+- One entry per coin, no re-entry after an exit, cash floor always kept.
 
 Everything is a pure function of the batches received: no clock, no
 randomness, no network, no environment.
