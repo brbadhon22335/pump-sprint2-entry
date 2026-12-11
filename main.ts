@@ -23,9 +23,9 @@ const WINDOW_SLOTS = 750; // ~5 minutes of momentum lookback
 const MAIN_MIN_REAL_SOL = 42;
 const MAIN_MIN_MOMENTUM = 0.3;
 const MAIN_MIN_RESERVE_GROWTH = 8; // SOL of real reserve gained in the window
-const MAIN_TARGET_SOL = 1.0;
-const MAIN_TAKE_PROFIT = 1.0;
-const MAIN_STOP_LOSS = -0.28;
+const MAIN_TARGET_SOL = 0.8;
+const MAIN_TAKE_PROFIT = 0.6;
+const MAIN_STOP_LOSS = -0.25;
 const MAIN_MAX_HOLD_SLOTS = 9000;
 // Tiny guardrail entries.
 const TINY_MIN_REAL_SOL = 10;

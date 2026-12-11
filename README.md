@@ -17,10 +17,10 @@ close to bonding-curve completion, and are still climbing.
 - **Main entries** (the real money): real reserve at least 42 SOL, price up
   at least 30% over the last ~5 minutes, real reserve up at least 8 SOL in
   that window, majority buy trades. Position built in capped slices (the
-  harness allows 1% of real reserve per batch) up to 1.0 SOL, scale-ins
+  harness allows 1% of real reserve per batch) up to 0.8 SOL, scale-ins
   only while not underwater, tight 5% buy slippage so a price that ran away
-  during latency rejects for free instead of buying the top. Exits: +100%
-  take-profit, −28% stop-loss, ~15 minutes without a trade, or a long time
+  during latency rejects for free instead of buying the top. Exits: +60%
+  take-profit, −25% stop-loss, ~15 minutes without a trade, or a long time
   stop.
 - **Tiny guardrail entries**: those main coins are rare, and the guardrails
   demand round trips on at least 20 distinct coins, so the bot also runs
